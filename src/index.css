@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Montserrat", system-ui, sans-serif;
+
+  --color-page: #05070a;
+  --color-surface: #0b1019;
+  --color-surface-elevated: #111827;
+  --color-border: #182336;
+  --color-border-hover: #24344d;
+  --color-brand: #00ff88;
+  --color-brand-hover: #00e077;
+  --color-brand-foreground: #030608;
+  --color-accent: #00e5ff;
+  --color-text-primary: #f3f6fa;
+  --color-text-secondary: #94a3b8;
+  --color-text-muted: #64748b;
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    font-family: var(--font-sans);
+  }
+
+  body {
+    background-color: var(--color-page);
+    color: var(--color-text-primary);
+  }
+}
+
+.bg-cyber-grid {
+  position: relative;
+  isolation: isolate;
+}
+
+.bg-cyber-grid::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(
+    circle at 1px 1px,
+    rgba(0, 229, 255, 0.04) 1px,
+    transparent 0
+  );
+  background-size: 32px 32px;
+  mask-image: radial-gradient(ellipse at center, #000 20%, transparent 85%);
+  -webkit-mask-image: radial-gradient(
+    ellipse at center,
+    #000 20%,
+    transparent 85%
+  );
+  content: "";
+}
